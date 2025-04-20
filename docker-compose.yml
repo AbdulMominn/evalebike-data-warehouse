@@ -4,10 +4,10 @@ services:
         restart: always
         environment:
             POSTGRES_DB: 'eValBike'
-            POSTGRES_USER: 'postgres'
+            POSTGRES_USER: 'team57'
             POSTGRES_PASSWORD: 'bike123'
         ports:
-            - '5438:5432'
+            - '6060:5432'
         volumes:
             - db-data:/var/lib/postgresql/data
 volumes:
