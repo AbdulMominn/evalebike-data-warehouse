@@ -3,6 +3,7 @@ from delta import configure_spark_with_delta_pip
 from pyspark.sql import SparkSession, HiveContext
 import os
 
+
 #ENVIRONMENT DIRECTORIES
 #Change to the root path of you installation directories. (ex. c:\\tools\bigdatatools\spark-3.5.2-bin-hadoop3)
 spark_home = f"C:{os.sep}tools{os.sep}bigdatatools{os.sep}spark-3.5.2-bin-hadoop3" # Change to own hadoop-folder. Use double slashes when needed. You can also use os.sep instead of the double slaches.
