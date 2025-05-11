@@ -43,6 +43,8 @@ def startLocalCluster(appName, partitions=4):
    .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension") \
         .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog") \
         .config("spark.sql.shuffle.partitions", partitions) \
+        .config("spark.driver.memory" , "6g") \
+        .config("spark.executor.memory" , "6g") \
         .config("spark.executor.extraJavaOptions",
                 "-Dsasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username=RHUIVNZYHMOODAKC password=/bkAQpKgCWjkPfTgxRY973VOhKf+MmwFulZLrAdrwdlXUTta0AUvNjo/8U57R8/w;") \
         .config("spark.executor.extraJavaOptions", "-Dsasl.mechanism=PLAIN") \
@@ -53,8 +55,6 @@ def startLocalCluster(appName, partitions=4):
     builder = configure_spark_with_delta_pip(builder, extra_packages=extra_packages) # This function adds the delta-lake package to the sparksession and adds the extra packages to all the executors.
     spark = builder.getOrCreate()
     return spark
-
-
 
 def create_jdbc():
     return get_Property("url")
